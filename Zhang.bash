@@ -1,11 +1,12 @@
 #!/data/data/com.termux/files/usr/bin/bash
-runing_directory="$(cd "$(dirname "$0")" && pwd)"
+unset -f sub1 sub2 sub3 sub4
+runing_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 sub_bash='sub.bash'
 sub_path="$runing_directory/$sub_bash"
 if [ -f "$sub_path" ]; then
-if diff <(echo "31ccd1cfd53a4b116dd0f84a3d0094b82b47fd22d4731c7f91977863ce824645  -") <(cat "$sub_path" | sha256sum) > /dev/null; then
+if diff <(echo "20759760987d5c66a0b48f83cabae21eba267270ca50fea8f0a51d3324368a68  -") <(cat "$sub_path" | sha256sum) > /dev/null; then
 chmod +x "$sub_path"
-source "$sub_path"
+. "$sub_path"
 else
 echo 'sub.bash已经被恶意修改，脚本退出'
 if [ "$0" == "$BASH_SOURCE" ]; then

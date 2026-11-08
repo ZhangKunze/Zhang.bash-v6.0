@@ -13,19 +13,19 @@ if ! [[ "$XXX" =~ ^[0-9]+$ ]]; then
     continue
 fi
 case $XXX in
-0) break ;;
+0) echo "" && break ;;
 1) read -r -p "请提供原路径" cp_a
 read -r -p "请提供目标路径" cp_b
-cp -a $cp_a $cp_b
+cp -a "$cp_a" "$cp_b"
 ;;
 2) read -r -p "🆘警告🆘:文件删除请深思熟虑。 " rm_a
-rm -rf $rm_a
+rm -rf "$rm_a"
 ;;
 3) read -r -p "请提供要给执行权限文件的位置。 " chmod_a
-chmod +x $chmod_a
+chmod +x "$chmod_a"
 ;;
 4) read -r -p "想切换到哪个目录？" cd_directory
-cd $cd_directory
+cd "$cd_directory" &> /dev/null || echo "失败"
 ;;
 5) pwd ;;
 esac
@@ -42,8 +42,8 @@ if ! [[ "$Proot" =~ ^[0-9]+$ ]]; then
     eval "$Proot"
     continue
 fi
-case $Proot in
-0) break ;;
+case "$Proot" in
+0) echo "" && break ;;
 1) pkg install proot-distro ;;
 2) proot-distro install debian ;;
 3) proot-distro login debian ;;
@@ -62,13 +62,13 @@ if ! [[ "$PKG" =~ ^[0-9]+$ ]]; then
     eval "$PKG"
     continue
 fi
-case $PKG in
-0) break ;;
+case "$PKG" in
+0) echo "" && break ;;
 1) read -r -p "请输入该软件包的准确包名 " install
-pkg install $install
+pkg install "$install"
 ;;
 2) read -r -p "请谨慎卸载软件 " remove
-pkg remove $remove
+pkg remove "$remove"
 ;;
 3) pkg list-installed ;;
 esac
@@ -105,7 +105,7 @@ sub4(){
         fi
         used=$((used + 1))
         if [ "$guess" -eq "$target" ]; then
-            echo -e "\033[92m🎉 牛逼！就是 $target！你用了 $used 次。\033[0m"
+            echo -e "\033[92m🎉 牛逼！就是 $target！你用了 $used 次。\n\033[0m"
             return 0
         elif [ "$guess" -lt "$target" ]; then
             echo "太小了，往大点猜。"
@@ -120,5 +120,5 @@ sub4(){
         fi
     done
     echo -e "\n\033[91m💀 机会用完。答案是: $target 。\e[0m"
-    echo -e "\033[93m要不... 承认自己运气不好吧。\e[0m"
+    echo -e "\033[93m要不... 承认自己运气不好吧。\n\e[0m"
 }
