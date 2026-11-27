@@ -122,3 +122,20 @@ sub4(){
     echo -e "\n\033[91m💀 机会用完。答案是: $target 。\e[0m"
     echo -e "\033[93m要不... 承认自己运气不好吧。\n\e[0m"
 }
+sub5(){
+echo -e "\e[96m─── 系统信息 ───\e[0m"
+echo -e "主机名   : \e[92m$(uname -n)\e[0m"
+echo -e "内核     : \e[92m$(uname -sr)\e[0m"
+echo -e "架构     : \e[92m$(uname -m)\e[0m"
+echo -e "日期时间 : \e[92m$(date '+%Y-%m-%d %H:%M:%S')\e[0m"
+echo -e "当前目录 : \e[92m$(pwd)\e[0m"
+echo -e "主目录   : \e[92m$HOME\e[0m"
+echo -e "Bash     : \e[92m$BASH_VERSION\e[0m"
+echo -e "磁盘     : \e[92m$(df -h "$HOME" 2>/dev/null | tail -1 | awk '{print $4" 可用 / "$2" 总量（"$5" 已用）"}')\e[0m"
+if [ -f /proc/meminfo ]; then
+local mem_total mem_free
+mem_total=$(awk '/MemTotal/ {printf "%.1f MB", $2/1024}' /proc/meminfo)
+mem_free=$(awk '/MemAvailable/ {printf "%.1f MB", $2/1024}' /proc/meminfo)
+echo -e "内存     : \e[92m可用 $mem_free / 总量 $mem_total\e[0m"
+fi
+}
