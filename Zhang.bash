@@ -4,7 +4,7 @@ runing_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 sub_bash='sub.bash'
 sub_path="$runing_directory/$sub_bash"
 if [ -f "$sub_path" ]; then
-if diff <(echo "20759760987d5c66a0b48f83cabae21eba267270ca50fea8f0a51d3324368a68  -") <(cat "$sub_path" | sha256sum) > /dev/null; then
+if diff <(echo "f2f85c555561a1bef277cc2779ab24acf61d4ec5437c779707ed9b4140e6bfe8  -") <(cat "$sub_path" | sha256sum) > /dev/null; then
 chmod +x "$sub_path"
 . "$sub_path"
 else
@@ -57,7 +57,7 @@ echo -e "\e[92m[2] Proot 专项\e[0m"
 echo -e "\e[93m[3] 软件管理\e[0m"
 echo -e "\e[95m[4] 猜数字游戏\e[0m"
 echo -e "\e[34m[5] 系统信息\e[0m"
-echo -e "\e[91m[0] 退出\e[0m""
+echo -e "\e[91m[0] 退出\e[0m"
 echo -e "未来还会添加更多选项\e[94m"
 read -r -p "选择哪一个? " YYN || break
 if ! [[ "$YYN" =~ ^[0-9]+$ ]]; then
