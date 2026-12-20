@@ -17,6 +17,9 @@ fi
 fi
 fi
 you_are_excited=(
+'输错？Aw man!'
+'让我们输正确吧！'
+"Scripts, you are mine, haha."
 "今天是不是有点太兴奋了"
 "啊！气死我了！你为什么没输对！"
 "这都怪我……是因为我没把程序写好……"
@@ -32,6 +35,7 @@ you_are_excited=(
 "怎么了？怎么输错了？"
 "你个淘气鬼，明明可以输对却非要输错，真拿你没办法～"
 "淘气包！别闹了！输对吧！"
+"不要再反抗了，你无法通过乱输数字来修改我的行为的！"
 )
 export Zhang_bash_run=true
 case $1 in
