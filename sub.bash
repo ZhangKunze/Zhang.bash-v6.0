@@ -16,16 +16,16 @@ case $XXX in
 0) echo "" && break ;;
 1) read -r -p "请提供原路径" cp_a
 read -r -p "请提供目标路径" cp_b
-cp -a "$cp_a" "$cp_b"
+cp -a -- "$cp_a" "$cp_b"
 ;;
 2) read -r -p "🆘警告🆘:文件删除请深思熟虑。 " rm_a
-rm -rf "$rm_a"
+rm -rf -- "$rm_a"
 ;;
 3) read -r -p "请提供要给执行权限文件的位置。 " chmod_a
-chmod +x "$chmod_a"
+chmod +x -- "$chmod_a"
 ;;
 4) read -r -p "想切换到哪个目录？" cd_directory
-cd "$cd_directory" &> /dev/null || echo "失败"
+cd -- "$cd_directory" &> /dev/null || echo "失败"
 ;;
 5) pwd ;;
 esac
@@ -39,7 +39,7 @@ echo -e "\e[93m[3] 启动 Proot Debian\e[0m"
 echo -e "\e[91m[0] 退出\e[0m"
 read -r -p "选择哪一个? " Proot
 if ! [[ "$Proot" =~ ^[0-9]+$ ]]; then
-    eval "$Proot"
+    eval -- "$Proot"
     continue
 fi
 case "$Proot" in
@@ -59,16 +59,16 @@ echo -e "\e[93m[3] 列出所有软件\e[0m"
 echo -e "\e[91m[0] 退出\e[0m"
 read -r -p "选择哪一个? " PKG
 if ! [[ "$PKG" =~ ^[0-9]+$ ]]; then
-    eval "$PKG"
+    eval -- "$PKG"
     continue
 fi
 case "$PKG" in
 0) echo "" && break ;;
 1) read -r -p "请输入该软件包的准确包名 " install
-pkg install "$install"
+pkg install -- "$install"
 ;;
 2) read -r -p "请谨慎卸载软件 " remove
-pkg remove "$remove"
+pkg remove -- "$remove"
 ;;
 3) pkg list-installed ;;
 esac
@@ -119,19 +119,19 @@ sub4(){
             echo -e "\033[91m⚠️ 最后一次机会了！别手抖！\033[0m"
         fi
     done
-    echo -e "\n\033[91m💀 机会用完。答案是: $target 。\e[0m"
+    echo -e -- "\n\033[91m💀 机会用完。答案是: $target 。\e[0m"
     echo -e "\033[93m要不... 承认自己运气不好吧。\n\e[0m"
 }
 sub5(){
-echo -e "\e[96m─── 系统信息 ───\e[0m"
-echo -e "主机名   : \e[92m$(uname -n)\e[0m"
-echo -e "内核     : \e[92m$(uname -sr)\e[0m"
-echo -e "架构     : \e[92m$(uname -m)\e[0m"
-echo -e "日期时间 : \e[92m$(date '+%Y-%m-%d %H:%M:%S')\e[0m"
-echo -e "当前目录 : \e[92m$(pwd)\e[0m"
-echo -e "主目录   : \e[92m$HOME\e[0m"
-echo -e "Bash     : \e[92m$BASH_VERSION\e[0m"
-echo -e "磁盘     : \e[92m$(df -h "$HOME" 2>/dev/null | tail -1 | awk '{print $4" 可用 / "$2" 总量（"$5" 已用）"}')\e[0m"
+echo -e -- "\e[96m─── 系统信息 ───\e[0m"
+echo -e -- "主机名   : \e[92m$(uname -n)\e[0m"
+echo -e -- "内核     : \e[92m$(uname -sr)\e[0m"
+echo -e -- "架构     : \e[92m$(uname -m)\e[0m"
+echo -e -- "日期时间 : \e[92m$(date '+%Y-%m-%d %H:%M:%S')\e[0m"
+echo -e -- "当前目录 : \e[92m$(pwd)\e[0m"
+echo -e -- "主目录   : \e[92m$HOME\e[0m"
+echo -e -- "Bash     : \e[92m$BASH_VERSION\e[0m"
+echo -e -- "磁盘     : \e[92m$(df -h "$HOME" 2>/dev/null | tail -1 | awk '{print $4" 可用 / "$2" 总量（"$5" 已用）"}')\e[0m"
 if [ -f /proc/meminfo ]; then
 local mem_total mem_free
 mem_total=$(awk '/MemTotal/ {printf "%.1f MB", $2/1024}' /proc/meminfo)
