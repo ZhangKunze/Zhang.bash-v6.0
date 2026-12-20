@@ -4,7 +4,7 @@ runing_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 sub_bash='sub.bash'
 sub_path="$runing_directory/$sub_bash"
 if [ -f "$sub_path" ]; then
-if diff <(echo "cc400016b2074e90661a8026c3bed0f6d00dcbef07611acf0745fa35107855bc  -") <(cat "$sub_path" | sha256sum) > /dev/null; then
+if diff <(echo "77210dc1bbb711128d3813b360e8b803097f9abc6c6aa2ef83d12d20e4a090d8  -") <(cat "$sub_path" | sha256sum) > /dev/null; then
 chmod +x "$sub_path"
 . "$sub_path"
 else

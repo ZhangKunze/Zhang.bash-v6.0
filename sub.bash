@@ -39,7 +39,7 @@ echo -e "\e[93m[3] 启动 Proot Debian\e[0m"
 echo -e "\e[91m[0] 退出\e[0m"
 read -r -p "选择哪一个? " Proot
 if ! [[ "$Proot" =~ ^[0-9]+$ ]]; then
-    eval -- "$Proot"
+    eval "$Proot"
     continue
 fi
 case "$Proot" in
@@ -59,7 +59,7 @@ echo -e "\e[93m[3] 列出所有软件\e[0m"
 echo -e "\e[91m[0] 退出\e[0m"
 read -r -p "选择哪一个? " PKG
 if ! [[ "$PKG" =~ ^[0-9]+$ ]]; then
-    eval -- "$PKG"
+    eval "$PKG"
     continue
 fi
 case "$PKG" in
