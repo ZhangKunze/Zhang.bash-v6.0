@@ -7,7 +7,7 @@ echo -e "\e[93m[3] 给 xxx 加执行权限\e[0m"
 echo -e "\e[95m[4] 切换目录\e[0m"
 echo -e "\e[94m[5] 打印当前工作目录\e[0m"
 echo -e "\e[91m[0] 退出\e[0m"
-read -r -p "选择哪个? " XXX
+read -e -r -p "选择哪个? " XXX
 if ! [[ "$XXX" =~ ^[0-9]+$ ]]; then
     eval "$XXX"
     continue
@@ -37,7 +37,7 @@ echo -e "\e[96m[1] 安装 Proot\e[0m"
 echo -e "\e[92m[2] 安装 Proot Debian\e[0m"
 echo -e "\e[93m[3] 启动 Proot Debian\e[0m"
 echo -e "\e[91m[0] 退出\e[0m"
-read -r -p "选择哪一个? " Proot
+read -e -r -p "选择哪一个? " Proot
 if ! [[ "$Proot" =~ ^[0-9]+$ ]]; then
     eval "$Proot"
     continue
@@ -57,7 +57,7 @@ echo -e "\e[96m[1] 安装『新』软件\e[0m"
 echo -e "\e[92m[2] 卸载软件\e[0m"
 echo -e "\e[93m[3] 列出所有软件\e[0m"
 echo -e "\e[91m[0] 退出\e[0m"
-read -r -p "选择哪一个? " PKG
+read -e -r -p "选择哪一个? " PKG
 if ! [[ "$PKG" =~ ^[0-9]+$ ]]; then
     eval "$PKG"
     continue
@@ -81,7 +81,7 @@ sub4(){
         echo -e "  \e[92m[1] 简单（1-5，5 次机会）"
         echo -e "  \e[93m[2] 普通（1-10，5 次机会）"
         echo -e "  \e[96m[3] 困难（1-100，7 次机会）"
-        read -r -p "→ " diff_choice
+        read -e -r -p "→ " diff_choice
         case "$diff_choice" in
             1) max=5;   attempts=5; diff_name="简单"; break ;;
             2) max=10;  attempts=5; diff_name="普通"; break ;;
@@ -98,7 +98,7 @@ sub4(){
 
     while [ $attempts -gt 0 ]; do
         echo -e "\n\033[95m━━━ 剩余次数: $attempts ━━━\033[0m"
-        read -p "输入你的猜测: " guess
+        read -e -p "输入你的猜测: " guess
         if ! [[ "$guess" =~ ^[0-9]+$ ]]; then
             echo -e "\033[91m❌ 请输入有效的数字！\033[0m"
             continue
