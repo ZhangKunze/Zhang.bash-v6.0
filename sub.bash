@@ -139,3 +139,6 @@ mem_free=$(awk '/MemAvailable/ {printf "%.1f MB", $2/1024}' /proc/meminfo)
 echo -e "内存     : \e[92m可用 $mem_free / 总量 $mem_total\e[0m"
 fi
 }
+sub6(){
+echo -e "\e[98m关于\n\n关于Zhang.bash\n\nZhang.bash v6.0 是在 v5.1 的基础上修改而来的，菜单样式、功能等大致不变，v6.0 现在只是加新内容，但是可能会重写一部分，但尽量不让用户感知！Zhang.bash 从诞生就是为了方便用户使用 Shell，如有不满，可以给 zhang-kunze@zohomail.com 发邮件\e[0m"
+}

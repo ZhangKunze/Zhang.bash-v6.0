@@ -4,7 +4,7 @@ runing_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 sub_bash='sub.bash'
 sub_path="$runing_directory/$sub_bash"
 if [ -f "$sub_path" ]; then
-if diff <(echo "77210dc1bbb711128d3813b360e8b803097f9abc6c6aa2ef83d12d20e4a090d8  -") <(cat "$sub_path" | sha256sum) > /dev/null; then
+if diff <(echo "84d43d61fe9f8ce7af289de76faa1c04db41eceb5bcec8d075580a2550932d7a  -") <(cat "$sub_path" | sha256sum) > /dev/null; then
 chmod +x "$sub_path"
 . "$sub_path"
 else
@@ -69,6 +69,7 @@ echo -e "\e[92m[2] Proot 专项\e[0m"
 echo -e "\e[93m[3] 软件管理\e[0m"
 echo -e "\e[95m[4] 猜数字游戏\e[0m"
 echo -e "\e[34m[5] 系统信息\e[0m"
+echo -e "\e[32m[6] 关于 Zhang.bash"
 echo -e "\e[91m[0] 退出\e[0m"
 echo -e "未来还会添加更多选项\e[94m"
 read -r -p "选择哪一个? " YYN || break
@@ -83,6 +84,7 @@ case $YYN in
 3) echo -e "\e[93m" && sub3 ;;
 4) echo -e "\e[95m" && sub4 ;;
 5) echo -e "\e[98m" && sub5 ;;
+6) echo -e "\e[94m" && sub6 && echo "" ;;
 *) echo -e "\033[95m${you_are_excited[$RANDOM % ${#you_are_excited[@]}]}\033[0m" ;;
 esac
 done
